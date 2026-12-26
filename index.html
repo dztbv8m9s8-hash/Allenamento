@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Allenamento">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Il mio allenamento</title>
+<style>
+:root{--blue:#173f59;--pale:#eaf1f5;--bg:#f4f6f8;--ink:#17232c;--muted:#60717d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--blue);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#d9e7ef;font-size:14px}
+main{max-width:720px;margin:auto;padding:16px 14px calc(35px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 18px}
+.tab{border:0;border-radius:12px;padding:13px 8px;background:#e1e8ed;color:var(--blue);font-weight:700;font-size:16px}
+.tab.active{background:var(--blue);color:white}
+h2{font-size:20px;margin:8px 0 12px}.sub{color:var(--muted);font-size:13px;margin-top:-7px;margin-bottom:14px}
+.exercise{background:white;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 9px #102b3b0d}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h3{margin:0 0 6px;font-size:17px}.meta{font-size:13px;color:var(--blue);font-weight:700}
+.desc{color:#394b56;font-size:14px;line-height:1.5;margin:10px 0 0;padding-left:19px}
+.desc li{margin:4px 0}
+.timer{background:white;border-radius:17px;padding:17px;margin:18px 0;box-shadow:0 2px 9px #102b3b0d}
+.timer h2{margin:0 0 8px}.clock{text-align:center;font-size:48px;font-weight:750;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:10px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{cursor:pointer}.small{border:1px solid #cbd6dd;background:white;color:var(--blue);border-radius:10px;padding:9px 13px;font-weight:650}
+.small.selected{background:var(--pale);border-color:var(--blue)}
+.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 16px;font-weight:700;flex:1}
+.secondary{background:#e8edf0;color:var(--blue);border:0;border-radius:11px;padding:12px 16px;font-weight:700;flex:1}
+.actions{display:flex;gap:9px;margin-top:12px}
+.note{background:#eaf1f5;padding:14px;border-radius:14px;font-size:14px;line-height:1.5;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 5px}
+@media(min-width:600px){main{padding-top:22px}.exercise{padding:18px}}
+</style>
+</head>
+<body>
+<header><h1>Il mio allenamento</h1><p>Corpo libero · senza attrezzi · in viaggio</p></header>
+<main>
+<div class="tabs" role="tablist">
+<button class="tab active" data-day="A">Giorno A<br><small>Petto e addome</small></button>
+<button class="tab" data-day="B">Giorno B<br><small>Schiena e gambe</small></button>
+<button class="tab" data-day="C">Giorno C<br><small>Full body</small></button>
+</div>
+<section id="workout"></section>
+<section class="timer">
+<h2>⏱ Timer recupero</h2><div class="sub">Scegli una pausa e avvia il conto alla rovescia.</div>
+<div class="controls" id="presets">
+<button class="small" data-sec="45">45 sec</button><button class="small selected" data-sec="60">60 sec</button><button class="small" data-sec="90">90 sec</button><button class="small" data-sec="120">120 sec</button>
+</div>
+<div class="clock" id="clock">01:00</div>
+<div class="actions"><button class="primary" id="start">Avvia riposo</button><button class="secondary" id="reset">Azzera</button></div>
+<p id="timerStatus" class="sub" style="text-align:center;margin:12px 0 0">Pronto quando vuoi.</p>
+</section>
+<div class="note"><b>Come iniziare</b><br>Per le prime 2 settimane esegui 2 serie per esercizio, lasciando 2–3 ripetizioni in riserva. Dalla terza settimana, se recuperi bene, passa alle serie indicate. Non serve arrivare al cedimento.<br><br><b>Tra esercizi:</b> riposa 1–2 minuti; dopo quelli impegnativi anche 2–3 minuti.<br><br><b>Sicurezza a bordo:</b> allenati solo su una superficie stabile e in un momento sicuro. Se la nave si muove o il pavimento è instabile, rimanda la seduta. Non usare porte, mobili o appigli improvvisati.</div>
+<footer>Programma indicativo · Adatta allenamento e recupero ai turni di lavoro.</footer>
+</main>
+<script>
+const data={
+A:{title:"Giorno A — Petto, spalle e addome",items:[
+["Push-up classici","3 × 10–15","60–90 sec",["Mani poco più larghe delle spalle.","Mantieni il corpo allineato e l'addome contratto.","Scendi controllando e spingi per risalire."]],
+["Pike push-up","3 × 6–10","90–120 sec",["Porta il bacino in alto formando una V rovesciata.","Piega i gomiti e porta la testa verso il pavimento.","Spingi tornando alla posizione iniziale."]],
+["Push-up presa stretta","2 × 8–12","60–90 sec",["Tieni le mani più vicine rispetto al push-up normale.","Mantieni i gomiti vicini al busto.","Scendi e risali senza perdere l'allineamento."]],
+["Reverse crunch","3 × 15","45–60 sec",["Sdraiati con le ginocchia piegate.","Porta le ginocchia verso il petto sollevando leggermente il bacino.","Scendi lentamente, senza slancio."]],
+["Plank","3 × 30–45 sec","45–60 sec",["Appoggiati sugli avambracci e sulle punte dei piedi.","Mantieni testa, schiena e bacino allineati.","Contrai addome e glutei."]]},
+B:{title:"Giorno B — Schiena, gambe e braccia",items:[
+["Prone Y-T-W","3 × 10","45–60 sec",["Sdraiati a pancia in giù.","Sposta le braccia nelle forme Y, T e W, sollevandole leggermente.","Muoviti lentamente senza inarcare la schiena."]],
+["Reverse snow angels","3 × 12","45–60 sec",["Sdraiati a pancia in giù con le braccia distese.","Solleva leggermente le braccia e accompagnale verso i fianchi.","Ritorna lentamente alla posizione iniziale."]],
+["Squat bulgaro","3 × 10 per gamba","60–90 sec",["Usa un supporto posteriore solo se stabile e sicuro.","Scendi piegando la gamba anteriore e mantenendo l'equilibrio.","Se non hai un supporto sicuro, fai affondi statici a terra."]],
+["Glute bridge","3 × 15","60 sec",["Sdraiati con ginocchia piegate e piedi a terra.","Solleva il bacino contraendo i glutei.","Fermati in alto e scendi lentamente."]],
+["Curl bicipiti auto-resistito","3 × 10–12 per braccio","60 sec",["Piega un braccio come in un normale curl.","Con l'altra mano opponi resistenza sia in salita sia in discesa.","Muoviti lentamente: deve essere impegnativo ma non doloroso."]]},
+C:{title:"Giorno C — Full body e addome",items:[
+["Push-up","3 × 10","60–90 sec",["Corpo allineato e addome contratto.","Scendi controllando e risali spingendo."]],
+["Squat","3 × 20","60–90 sec",["Piedi circa alla larghezza delle spalle.","Porta indietro il bacino e piega le ginocchia.","Risali mantenendo i piedi ben appoggiati."]],
+["Pike push-up","2 × 8","90–120 sec",["Bacino alto, corpo a V rovesciata.","Porta la testa verso il pavimento e spingi per risalire."]],
+["Prone Y-T-W","2 × 10","45–60 sec",["A pancia in giù, muovi le braccia nelle forme Y, T e W.","Solleva poco e controlla il movimento."]],
+["Reverse crunch","3 × 15","45–60 sec",["Porta le ginocchia al petto e solleva leggermente il bacino.","Evita gli slanci e scendi lentamente."]],
+["Dead bug","2 × 10 per lato","45–60 sec",["Sdraiati sulla schiena con braccia e gambe sollevate.","Allunga lentamente braccio e gamba opposti.","Mantieni la zona lombare stabile."]],
+["Side plank","2 × 30 sec per lato","45–60 sec",["Appoggiati su un avambraccio e sul lato del piede.","Solleva il bacino mantenendo il corpo allineato.","Ripeti dall'altro lato."]]}
+};
+const workout=document.getElementById('workout');
+function render(day){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.day===day));const d=data[day];workout.innerHTML=`<h2>${d.title}</h2><div class="sub">Serie, ripetizioni e recupero per ogni esercizio.</div>`+d.items.map((x,i)=>`<article class="exercise"><div class="top"><div><h3>${i+1}. ${x[0]}</h3><div class="meta">${x[1]} · Recupero ${x[2]}</div></div></div><ul class="desc">${x[3].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>render(b.dataset.day)));render('A');
+let chosen=60,remaining=60,interval=null;
+const clock=document.getElementById('clock'),status=document.getElementById('timerStatus');
+function display(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.querySelectorAll('[data-sec]').forEach(b=>b.addEventListener('click',()=>{chosen=Number(b.dataset.sec);remaining=chosen;clearInterval(interval);interval=null;document.querySelectorAll('[data-sec]').forEach(x=>x.classList.toggle('selected',x===b));status.textContent='Pausa selezionata.';display()}));
+document.getElementById('start').addEventListener('click',()=>{if(interval)return;if(remaining<=0)remaining=chosen;status.textContent='Recupero in corso…';interval=setInterval(()=>{remaining--;display();if(remaining<=0){clearInterval(interval);interval=null;status.textContent='Recupero terminato! Puoi ripartire.';if(navigator.vibrate)navigator.vibrate([180,80,180]);}},1000)});
+document.getElementById('reset').addEventListener('click',()=>{clearInterval(interval);interval=null;remaining=chosen;display();status.textContent='Timer azzerato.'});
+display();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
